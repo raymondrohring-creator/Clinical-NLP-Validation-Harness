@@ -1,0 +1,89 @@
+================================================================================
+CLINICAL NLP VALIDATION HARNESS — DEVELOPER PROMPT & SETUP GUIDE
+================================================================================
+
+GOAL:
+Build a lightweight Python micro-framework that extracts clinical entities from 
+unstructured text (e.g., pathology/radiology notes), maps them to controlled 
+medical vocabularies (SNOMED CT / ICD-O), and runs automated quality engineering 
+assertions to evaluate model precision, recall, and F1-score.
+
+--------------------------------------------------------------------------------
+1. PROJECT STRUCTURE
+--------------------------------------------------------------------------------
+Create the following directory layout:
+
+clinical-nlp-validation-harness/
+├── data/
+│   └── mock_ontology_taxonomy.json
+├── src/
+│   ├── __init__.py
+│   ├── normalizer.py
+│   └── validator.py
+├── tests/
+│   ├── __init__.py
+│   └── test_nlp_pipeline.py
+├── main.py
+├── requirements.txt
+└── README.md
+
+--------------------------------------------------------------------------------
+2. DEPENDENCIES (requirements.txt)
+--------------------------------------------------------------------------------
+Include the following baseline packages:
+- pytest>=7.0.0
+- pydantic>=2.0.0
+
+--------------------------------------------------------------------------------
+3. COMPONENT SPECIFICATIONS
+--------------------------------------------------------------------------------
+
+[A] DATA LAYER (data/mock_ontology_taxonomy.json):
+Construct a JSON dictionary representing a controlled vocabulary mapped from 
+Library Science / Taxonomy principles:
+- Keys: Standard Concept IDs (e.g., "SNOMED:363346000", "ICDO:8140/3", "SNOMED:254837009")
+- Values: Objects containing:
+    * "preferred_term": Official term (e.g., "Malignant neoplastic disease")
+    * "synonyms": List of equivalent text phrases (e.g., ["cancer", "neoplasm", "carcinoma"])
+    * "category": Semantic category (e.g., "Diagnosis", "Histology", "Anatomic Site")
+
+[B] NORMALIZER ENGINE (src/normalizer.py):
+- Class: ClinicalEntityNormalizer
+- Method: extract_and_normalize(raw_text: str) -> List[Dict]
+- Logic:
+    1. Parse raw clinical narrative text.
+    2. Case-insensitively match substrings against synonym arrays in the controlled taxonomy.
+    3. Return a list of matched entities containing `extracted_text`, `concept_id`, 
+       `preferred_term`, and `category`.
+
+[C] CT-AI VALIDATOR ENGINE (src/validator.py):
+- Class: PipelineValidator
+- Method: evaluate_extraction(expected_codes: List[str], actual_entities: List[Dict]) -> Dict[str, float]
+- Logic:
+    1. Extract concept IDs from actual_entities.
+    2. Calculate True Positives, False Positives, and False Negatives against ground truth.
+    3. Compute Precision, Recall, and F1-score rounded to 2 decimal places.
+
+[D] ENTRY POINT (main.py):
+- Load taxonomy data from JSON.
+- Instantiate `ClinicalEntityNormalizer` and `PipelineValidator`.
+- Process a sample pathology note string:
+  "FINAL DIAGNOSIS: Biopsy of right breast mass reveals invasive adenocarcinoma. Findings are consistent with high-grade malignant neoplastic disease."
+- Compare extracted entities against expected ground truth concept IDs.
+- Output formatted JSON of extracted concepts and computed validation metrics.
+- Enforce an assertion gate requiring F1-score >= 0.80.
+
+[E] AUTOMATED TEST SUITE (tests/test_nlp_pipeline.py):
+- Write PyTest test cases validating:
+    1. Exact entity extraction and correct taxonomy mapping.
+    2. Precision, Recall, and F1 calculations for empty, partial, and exact matches.
+    3. Performance gate assertion failures when F1 drops below the acceptable threshold.
+
+--------------------------------------------------------------------------------
+4. COPILOT INSTRUCTIONS
+--------------------------------------------------------------------------------
+When using Copilot Chat:
+1. Ask Copilot: "Generate the code for each file listed in SETUP_INSTRUCTIONS.txt following the specified structure and typing annotations."
+2. Run `pytest` to verify the automated quality gates pass.
+3. Commit to GitHub and pin the repository on your profile.
+================================================================================

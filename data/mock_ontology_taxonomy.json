@@ -1,0 +1,34 @@
+{
+  "SNOMED:363346000": {
+    "preferred_term": "Malignant neoplastic disease",
+    "synonyms": [
+      "malignant neoplastic disease",
+      "malignant neoplasm",
+      "malignant disease",
+      "high-grade malignant neoplastic disease",
+      "cancer",
+      "neoplasm",
+      "carcinoma"
+    ],
+    "category": "Diagnosis"
+  },
+  "ICDO:8140/3": {
+    "preferred_term": "Adenocarcinoma",
+    "synonyms": [
+      "adenocarcinoma",
+      "invasive adenocarcinoma",
+      "invasive adenocarcinoma of breast"
+    ],
+    "category": "Histology"
+  },
+  "SNOMED:254837009": {
+    "preferred_term": "Breast",
+    "synonyms": [
+      "breast",
+      "right breast",
+      "left breast",
+      "breast mass"
+    ],
+    "category": "Anatomic Site"
+  }
+}
