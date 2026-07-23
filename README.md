@@ -24,5 +24,3 @@ Run demo:
 ```bash
 python main.py
 ```
-
-Testing 123
