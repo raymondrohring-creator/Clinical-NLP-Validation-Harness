@@ -17,18 +17,79 @@
     "synonyms": [
       "adenocarcinoma",
       "invasive adenocarcinoma",
-      "invasive adenocarcinoma of breast"
+      "invasive adenocarcinoma of breast",
+      "lung adenocarcinoma"
     ],
     "category": "Histology"
   },
   "SNOMED:254837009": {
-    "preferred_term": "Breast",
+    "preferred_term": "Breast cancer",
     "synonyms": [
+      "breast cancer",
       "breast",
       "right breast",
       "left breast",
-      "breast mass"
+      "breast mass",
+      "invasive breast cancer"
     ],
-    "category": "Anatomic Site"
+    "category": "Diagnosis"
+  },
+  "ICDO:8090/3": {
+    "preferred_term": "Basal cell carcinoma",
+    "synonyms": [
+      "basal cell carcinoma",
+      "bcc",
+      "basal-cell carcinoma"
+    ],
+    "category": "Histology"
+  },
+  "ICDO:8070/3": {
+    "preferred_term": "Squamous cell carcinoma",
+    "synonyms": [
+      "squamous cell carcinoma",
+      "scc",
+      "squamous carcinoma"
+    ],
+    "category": "Histology"
+  },
+  "SNOMED:254901007": {
+    "preferred_term": "Prostate cancer",
+    "synonyms": [
+      "prostate cancer",
+      "prostate carcinoma",
+      "prostate adenocarcinoma",
+      "prostatic adenocarcinoma"
+    ],
+    "category": "Diagnosis"
+  },
+  "SNOMED:254637007": {
+    "preferred_term": "Lung cancer",
+    "synonyms": [
+      "lung cancer",
+      "bronchus cancer",
+      "lung carcinoma",
+      "bronchogenic carcinoma"
+    ],
+    "category": "Diagnosis"
+  },
+  "SNOMED:363406005": {
+    "preferred_term": "Colorectal cancer",
+    "synonyms": [
+      "colorectal cancer",
+      "colon cancer",
+      "rectal cancer",
+      "colorectal carcinoma",
+      "sigmoid colon cancer"
+    ],
+    "category": "Diagnosis"
+  },
+  "SNOMED:254701007": {
+    "preferred_term": "Skin cancer",
+    "synonyms": [
+      "skin cancer",
+      "cutaneous carcinoma",
+      "malignant skin neoplasm"
+    ],
+    "category": "Diagnosis"
   }
 }

@@ -1,6 +1,5 @@
 from typing import Dict, List
 
-
 class PipelineValidator:
     """Validator to compute precision, recall, and F1 for extraction output."""
 
