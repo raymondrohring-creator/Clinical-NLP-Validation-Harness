@@ -1,6 +1,16 @@
-# Clinical NLP Validation Harness
+# Clinical NLP Validation Harness, Quality Engine & Concept Normalization Framework
 
 A lightweight Python framework for extracting clinically relevant entities from unstructured text, mapping them to a controlled cancer taxonomy, and validating extraction quality with precision, recall, and F1-score.
+
+This micro-framework bridges Information Science (Library Science taxonomy mapping and controlled vocabulary structures) with ISTQB® AI Quality Engineering. It demonstrates a deterministic harness for validating entity extraction, semantic mapping, and concept normalization against standardized ontologies (SNOMED CT / ICD-O) from unstructured pathology reports.
+
+## Key Features Highlights:
+
+- Taxonomic Mapping Layer: Leverages MLS indexing principles to handle synonymy, hierarchical relationships, and preferred term resolution.
+
+- Deterministic Evaluation Suite: Applies software engineering precision to NLP model benchmarking, tracking Precision, Recall, and F1 assertions automated via PyTest.
+
+- Extensible Architecture: Designed to easily integrate with HuggingFace transformers, local LLMs, or Azure OpenAI API endpoints.
 
 ## Current capabilities
 
